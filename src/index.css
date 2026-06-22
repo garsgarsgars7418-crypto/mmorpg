@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #1a1a2e;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+/* Pixel font feel */
+.pixel-text {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Pixel border style */
+.pixel-border {
+  border-style: solid;
+  border-width: 2px;
+  box-shadow: 
+    inset -2px -2px 0px rgba(0,0,0,0.4),
+    inset 2px 2px 0px rgba(255,255,255,0.15),
+    4px 4px 0px rgba(0,0,0,0.5);
+}
+
+.pixel-border-sm {
+  border-style: solid;
+  border-width: 2px;
+  box-shadow: 
+    inset -1px -1px 0px rgba(0,0,0,0.4),
+    inset 1px 1px 0px rgba(255,255,255,0.1),
+    2px 2px 0px rgba(0,0,0,0.5);
+}
+
+/* Panel animations */
+@keyframes panelIn {
+  from { transform: translateY(8px) scale(0.97); opacity: 0; }
+  to   { transform: translateY(0)   scale(1);    opacity: 1; }
+}
+
+.panel-enter {
+  animation: panelIn 0.15s ease-out forwards;
+}
+
+/* Player blink when hurt */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hurt { animation: blink 0.1s steps(1) 4; }
+
+/* Floating damage text */
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-40px); opacity: 0; }
+}
+.float-up { animation: floatUp 0.8s ease-out forwards; }
+
+/* Scanline overlay for pixel feel */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* World tiles */
+.tile {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  user-select: none;
+}
+
+.player-sprite {
+  position: absolute;
+  width: 32px;
+  height: 40px;
+  z-index: 100;
+  transition: left 0.08s linear, top 0.08s linear;
+  pointer-events: none;
+}
+
+/* NPC label */
+.npc-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 9px;
+  color: #fcd34d;
+  pointer-events: none;
+}
+
+/* Tooltip press E */
+.interact-prompt {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1c1917;
+  border: 2px solid #78716c;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #e7e5e4;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: panelIn 0.1s ease-out;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.6);
+}
+
+/* Progress bars */
+.bar-track {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(0,0,0,0.4);
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Scrollable panel body */
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #57534e #1c1917;
+}
+
+.panel-scroll::-webkit-scrollbar { width: 6px; }
+.panel-scroll::-webkit-scrollbar-track { background: #1c1917; }
+.panel-scroll::-webkit-scrollbar-thumb { background: #57534e; border-radius: 3px; }
